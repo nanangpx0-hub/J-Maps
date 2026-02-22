@@ -1,0 +1,38 @@
+# Python & Environment
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Environment Variables & Configs
+.env
+.env.*
+!.env.example
+config.json
+secret.json
+credentials.json
+developer_bps_db.json
+
+# Logs & Temporary Files
+*.log
+Log_Aktivitas_JMAPS.xlsx
+temp_*.jpg
+.tmp/
+.temp/
+*.sqlite3
+
+# Laravel Backend / Composer
+jmaps-backend/vendor/
+jmaps-backend/node_modules/
+jmaps-backend/.env
+jmaps-backend/storage/*.key
+jmaps-backend/bootstrap/cache/
+
+# OS generated files
+.DS_Store
+Thumbs.db
