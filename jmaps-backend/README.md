@@ -64,6 +64,51 @@ Jalankan migrasi yang memuat pembuatan PostGIS Spasial tabel:
 php artisan migrate:fresh --seed
 ```
 
+### Instalasi Desktop Worker (Tesseract OCR & Python)
+Aplikasi geoprocessing (`app_peta.py`) membutuhkan Tesseract OCR untuk mengekstrak teks dari citra/gambar peta.
+
+**Persyaratan Sistem:**
+- OS: Windows 10/11 (64-bit)
+- Python 3.8+
+- RAM: Minimal 4GB
+
+**1. Unduh Tesseract OCR:**
+Anda dapat mengunduh installer aplikasi Tesseract OCR melalui tautan Google Drive berikut:
+👉 [Download Tesseract OCR](https://drive.google.com/drive/folders/1xq86QSnJ7ngu0iyMugQqNsJzrVolhuOC?usp=sharing)
+
+**2. Langkah Instalasi Tesseract:**
+- Jalankan file installer yang telah diunduh.
+- Ikuti petunjuk instalasi di layar (disarankan path default: `C:\Program Files\Tesseract-OCR`).
+- Jika Anda butuh bahasa spesifik, pastikan komponen *Additional language data* tercentang.
+- Tambahkan direktori instalasi Tesseract ke *Environment Variables* (`PATH`) pada sistem Windows Anda.
+
+**3. Unduh Paket Python:**
+Paket Python terkait (termasuk PyTesseract dan dependensinya) bisa diunduh via Google Drive:
+👉 [Download Paket Python](https://drive.google.com/drive/folders/1OsJFvYnCcR10AVq2JVTk9d15AHIAJvA4?usp=sharing)
+- Instal modul dari arsip tersebut menggunakan `pip`, atau melalui virtual environment proyek.
+
+**4. Verifikasi Instalasi:**
+Buka Command Prompt / PowerShell, lalu ketik perintah berikut:
+```bash
+tesseract --version
+```
+Jika sukses, versi dari Tesseract yang terinstal akan muncul.
+
+**5. Contoh Penggunaan Dasar:**
+Di dalam `app_peta.py` (atau skrip uji coba), penggunaannya tampak seperti berikut:
+```python
+import pytesseract
+from PIL import Image
+
+# Jika Tesseract belum terdaftar di PATH, tentukan letak eksekusi secara eksplisit:
+pytesseract.pytesseract.tesseract_cmd = r'C:\Program Files\Tesseract-OCR\tesseract.exe'
+
+# Ekstraksi teks dari suatu gambar:
+img_path = 'sampel_peta.jpg'
+hasil_teks = pytesseract.image_to_string(Image.open(img_path))
+print("Teks tergali:", hasil_teks)
+```
+
 ---
 
 ## 3. Arsitektur Sistem
